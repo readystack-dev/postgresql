@@ -4,25 +4,30 @@
       "min_version": "10.42-4ubuntu2.2",
       "package": "libpcre2-8-0",
       "reason": "UBUNTU-CVE-2026-103111, UBUNTU-CVE-2026-86145, UBUNTU-CVE-2026-89157, UBUNTU-CVE-2026-89161: libpcre2-8-0 10.42-4ubuntu2.1 -> 10.42-4ubuntu2.2"
+    },
+    {
+      "min_version": "74.2-1ubuntu3.2",
+      "package": "libicu74",
+      "reason": "USN-9210-1: libicu74 74.2-1ubuntu3.1 -> 74.2-1ubuntu3.2"
     }
   ],
   "build_method": "source-rebuild-c",
-  "chain_id": 1043,
+  "chain_id": 1336,
   "dep_bumps": [],
   "expected_residuals": [],
   "images": [
     {
-      "digest": "sha256:2198e4c65076e9cb0b3d695219df667c0e3b0072da64ca3c2648aca17dcecaf5",
+      "digest": "sha256:9c7f200c07e3d4a03e7249d2c16bf66a51120fb876aa2242cf31451412543289",
       "ref": "ubuntu:24.04",
       "role": "builder"
     },
     {
-      "digest": "sha256:2198e4c65076e9cb0b3d695219df667c0e3b0072da64ca3c2648aca17dcecaf5",
+      "digest": "sha256:9c7f200c07e3d4a03e7249d2c16bf66a51120fb876aa2242cf31451412543289",
       "ref": "ubuntu:24.04",
       "role": "offline_builder"
     },
     {
-      "digest": "sha256:2198e4c65076e9cb0b3d695219df667c0e3b0072da64ca3c2648aca17dcecaf5",
+      "digest": "sha256:9c7f200c07e3d4a03e7249d2c16bf66a51120fb876aa2242cf31451412543289",
       "ref": "ubuntu:24.04",
       "role": "base"
     }
@@ -125,9 +130,9 @@
     "install_prefix": "/usr/local/pgsql",
     "ref": "REL_18_7",
     "repo": "https://github.com/postgres/postgres",
-    "source_date_epoch": 1794522143,
+    "source_date_epoch": 1796178220,
     "source_date_epoch_basis": "release-cut",
-    "source_date_epoch_provenance": "the time release 18.7-CE-ubuntu24.04-r1 was cut (2026-11-12T22:22:23Z), by scripts/retarget.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit f5c41f6681c9, dated 2026-11-09T20:09:29Z (source.commit_epoch)."
+    "source_date_epoch_provenance": "the time release 18.7-CE-ubuntu24.04-r2 was cut (2026-12-02T02:23:40Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit f5c41f6681c9, dated 2026-11-09T20:09:29Z (source.commit_epoch)."
   },
   "version": "18.7"
 }

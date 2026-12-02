@@ -1,6 +1,6 @@
 # GENERATED L-009 hermetic C build (--network=none, SBOM+SLSA-attestation-producing).
 # Pinned bases; vendored source (in-tree deps) + extra build debs + runtime debs from Dockerfile.vendor.
-FROM ubuntu:24.04@sha256:2198e4c65076e9cb0b3d695219df667c0e3b0072da64ca3c2648aca17dcecaf5 AS cbuild
+FROM ubuntu:24.04@sha256:9c7f200c07e3d4a03e7249d2c16bf66a51120fb876aa2242cf31451412543289 AS cbuild
 # dpkg-install the vendored EXTRA build debs (pkg-config/libssl-dev/...) — gcc/make are in the builder.
 RUN --mount=type=bind,source=vendored/build-debs,target=/tmp/bdebs \
     set --; for f in /tmp/bdebs/*.deb; do [ -e "$f" ] && set -- "$@" "$f"; done; \
@@ -10,7 +10,7 @@ RUN --mount=type=bind,source=vendored/build-debs,target=/tmp/bdebs \
     { [ -z "$bad" ] || { echo "vendored debs not installed at their vendored version:$bad" >&2; false; }; }
 WORKDIR /src
 COPY vendored/postgresql-src/ .
-ARG SOURCE_DATE_EPOCH=1794522143
+ARG SOURCE_DATE_EPOCH=1796178220
 ENV SOURCE_DATE_EPOCH=${SOURCE_DATE_EPOCH}
 ENV DEB_BUILD_OPTIONS=nocheck
 RUN ./configure --prefix=/usr/local/pgsql --with-openssl --with-libxml --with-icu --with-lz4 --with-zstd --with-readline --without-llvm
@@ -28,11 +28,11 @@ FROM golang:1.27.3-bookworm@sha256:972b4110ba0f47539a975c31e52c64765e1ff19f2d744
 WORKDIR /probe
 COPY rs-probe.go main.go
 COPY rs-probe.mod go.mod
-ENV CGO_ENABLED=0 GOTOOLCHAIN=local GOFLAGS="-buildvcs=false" GOPROXY=off SOURCE_DATE_EPOCH=1794522143
+ENV CGO_ENABLED=0 GOTOOLCHAIN=local GOFLAGS="-buildvcs=false" GOPROXY=off SOURCE_DATE_EPOCH=1796178220
 RUN go build -trimpath -ldflags='-s -w' -o /rs-probe .
 # the chiselled rootfs (vendored/chisel, cut by Dockerfile.vendor), the service user, the binaries
-FROM ubuntu:24.04@sha256:2198e4c65076e9cb0b3d695219df667c0e3b0072da64ca3c2648aca17dcecaf5 AS rootfs
-ARG SOURCE_DATE_EPOCH=1794522143
+FROM ubuntu:24.04@sha256:9c7f200c07e3d4a03e7249d2c16bf66a51120fb876aa2242cf31451412543289 AS rootfs
+ARG SOURCE_DATE_EPOCH=1796178220
 ADD vendored/chisel/rootfs.tar /rootfs/
 RUN printf 'postgres:x:999:999::/var/lib/postgresql:/bin/sh\n' >> /rootfs/etc/passwd && printf 'postgres:x:999:\n' >> /rootfs/etc/group && \
     mkdir -p /rootfs/var/lib/postgresql /rootfs/var/lib/postgresql/data /rootfs/run/postgresql /rootfs/docker-entrypoint-initdb.d && chown -R 999:999 /rootfs/var/lib/postgresql /rootfs/var/lib/postgresql/data /rootfs/run/postgresql /rootfs/docker-entrypoint-initdb.d
@@ -55,17 +55,22 @@ RUN --mount=type=bind,source=vendored/chisel,target=/chisel set -eu; \
       { echo "/var/lib/dpkg/status does not list every package of vendored/chisel/packages.tsv" >&2; exit 1; }; \
     rm -rf /rootfs/var/log/dpkg.log /rootfs/var/log/alternatives.log /rootfs/var/log/apt /rootfs/var/cache/ldconfig/aux-cache /rootfs/var/cache/fontconfig
 FROM scratch
-ARG SOURCE_DATE_EPOCH=1794522143
+ARG SOURCE_DATE_EPOCH=1796178220
 COPY --from=rootfs /rootfs/ /
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 ENV PATH=/usr/local/pgsql/bin:$PATH PGDATA=/var/lib/postgresql/data LANG=C.UTF-8 LC_ALL=C.UTF-8
 LABEL org.opencontainers.image.title="PostgreSQL"
-LABEL org.opencontainers.image.version="18.7-CE-ubuntu24.04-r1"
-LABEL org.opencontainers.image.source="https://github.com/postgres/postgres"
+LABEL org.opencontainers.image.version="18.7-CE-ubuntu24.04-r2"
+LABEL org.opencontainers.image.source="https://github.com/readystack-dev/postgresql"
 LABEL org.opencontainers.image.description="PostgreSQL 18.7 object-relational database server, compiled from source (CE, non-root, offline-rebuildable)"
 LABEL org.opencontainers.image.licenses="PostgreSQL"
-LABEL org.opencontainers.image.vendor="PostgreSQL Global Development Group"
+LABEL org.opencontainers.image.vendor="ReadyStack.dev"
 LABEL org.opencontainers.image.revision="f5c41f6681c910b3f69951bf6fb97c6d74605d25"
+LABEL readystack.upstream.source="https://github.com/postgres/postgres"
+LABEL org.opencontainers.image.url="https://readystack.dev/products/postgresql"
+LABEL org.opencontainers.image.documentation="https://github.com/readystack-dev/postgresql#readme"
+LABEL org.opencontainers.image.authors="ReadyStack <contact@readystack.dev>"
+LABEL readystack.upstream.vendor="PostgreSQL Global Development Group"
 HEALTHCHECK --interval=5s --timeout=120s --start-period=30s \
   CMD pg_isready -U postgres -h 127.0.0.1 -p 5432 || exit 1
 USER postgres
