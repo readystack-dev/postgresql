@@ -9,25 +9,35 @@
       "min_version": "74.2-1ubuntu3.2",
       "package": "libicu74",
       "reason": "USN-9210-1: libicu74 74.2-1ubuntu3.1 -> 74.2-1ubuntu3.2"
+    },
+    {
+      "min_version": "3.0.13-0ubuntu3.18",
+      "package": "libssl3t64",
+      "reason": "USN-9466-1: libssl3t64 3.0.13-0ubuntu3.17 -> 3.0.13-0ubuntu3.18"
+    },
+    {
+      "min_version": "3.0.13-0ubuntu3.18",
+      "package": "openssl",
+      "reason": "USN-9466-1: openssl 3.0.13-0ubuntu3.17 -> 3.0.13-0ubuntu3.18"
     }
   ],
   "build_method": "source-rebuild-c",
-  "chain_id": 1336,
+  "chain_id": 1442,
   "dep_bumps": [],
   "expected_residuals": [],
   "images": [
     {
-      "digest": "sha256:9c7f200c07e3d4a03e7249d2c16bf66a51120fb876aa2242cf31451412543289",
+      "digest": "sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2",
       "ref": "ubuntu:24.04",
       "role": "builder"
     },
     {
-      "digest": "sha256:9c7f200c07e3d4a03e7249d2c16bf66a51120fb876aa2242cf31451412543289",
+      "digest": "sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2",
       "ref": "ubuntu:24.04",
       "role": "offline_builder"
     },
     {
-      "digest": "sha256:9c7f200c07e3d4a03e7249d2c16bf66a51120fb876aa2242cf31451412543289",
+      "digest": "sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2",
       "ref": "ubuntu:24.04",
       "role": "base"
     }
@@ -130,9 +140,9 @@
     "install_prefix": "/usr/local/pgsql",
     "ref": "REL_18_7",
     "repo": "https://github.com/postgres/postgres",
-    "source_date_epoch": 1796178220,
+    "source_date_epoch": 1796332987,
     "source_date_epoch_basis": "release-cut",
-    "source_date_epoch_provenance": "the time release 18.7-CE-ubuntu24.04-r2 was cut (2026-12-02T02:23:40Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit f5c41f6681c9, dated 2026-11-09T20:09:29Z (source.commit_epoch)."
+    "source_date_epoch_provenance": "the time release 18.7-CE-ubuntu24.04-r3 was cut (2026-12-03T21:23:07Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit f5c41f6681c9, dated 2026-11-09T20:09:29Z (source.commit_epoch)."
   },
   "version": "18.7"
 }

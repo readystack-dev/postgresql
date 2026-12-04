@@ -1,6 +1,6 @@
 # GENERATED L-009 hermetic C build (--network=none, SBOM+SLSA-attestation-producing).
 # Pinned bases; vendored source (in-tree deps) + extra build debs + runtime debs from Dockerfile.vendor.
-FROM ubuntu:24.04@sha256:9c7f200c07e3d4a03e7249d2c16bf66a51120fb876aa2242cf31451412543289 AS cbuild
+FROM ubuntu:24.04@sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2 AS cbuild
 # dpkg-install the vendored EXTRA build debs (pkg-config/libssl-dev/...) — gcc/make are in the builder.
 RUN --mount=type=bind,source=vendored/build-debs,target=/tmp/bdebs \
     set --; for f in /tmp/bdebs/*.deb; do [ -e "$f" ] && set -- "$@" "$f"; done; \
@@ -10,7 +10,7 @@ RUN --mount=type=bind,source=vendored/build-debs,target=/tmp/bdebs \
     { [ -z "$bad" ] || { echo "vendored debs not installed at their vendored version:$bad" >&2; false; }; }
 WORKDIR /src
 COPY vendored/postgresql-src/ .
-ARG SOURCE_DATE_EPOCH=1796178220
+ARG SOURCE_DATE_EPOCH=1796332987
 ENV SOURCE_DATE_EPOCH=${SOURCE_DATE_EPOCH}
 ENV DEB_BUILD_OPTIONS=nocheck
 RUN ./configure --prefix=/usr/local/pgsql --with-openssl --with-libxml --with-icu --with-lz4 --with-zstd --with-readline --without-llvm
@@ -28,11 +28,11 @@ FROM golang:1.27.3-bookworm@sha256:972b4110ba0f47539a975c31e52c64765e1ff19f2d744
 WORKDIR /probe
 COPY rs-probe.go main.go
 COPY rs-probe.mod go.mod
-ENV CGO_ENABLED=0 GOTOOLCHAIN=local GOFLAGS="-buildvcs=false" GOPROXY=off SOURCE_DATE_EPOCH=1796178220
+ENV CGO_ENABLED=0 GOTOOLCHAIN=local GOFLAGS="-buildvcs=false" GOPROXY=off SOURCE_DATE_EPOCH=1796332987
 RUN go build -trimpath -ldflags='-s -w' -o /rs-probe .
 # the chiselled rootfs (vendored/chisel, cut by Dockerfile.vendor), the service user, the binaries
-FROM ubuntu:24.04@sha256:9c7f200c07e3d4a03e7249d2c16bf66a51120fb876aa2242cf31451412543289 AS rootfs
-ARG SOURCE_DATE_EPOCH=1796178220
+FROM ubuntu:24.04@sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2 AS rootfs
+ARG SOURCE_DATE_EPOCH=1796332987
 ADD vendored/chisel/rootfs.tar /rootfs/
 RUN printf 'postgres:x:999:999::/var/lib/postgresql:/bin/sh\n' >> /rootfs/etc/passwd && printf 'postgres:x:999:\n' >> /rootfs/etc/group && \
     mkdir -p /rootfs/var/lib/postgresql /rootfs/var/lib/postgresql/data /rootfs/run/postgresql /rootfs/docker-entrypoint-initdb.d && chown -R 999:999 /rootfs/var/lib/postgresql /rootfs/var/lib/postgresql/data /rootfs/run/postgresql /rootfs/docker-entrypoint-initdb.d
@@ -55,12 +55,12 @@ RUN --mount=type=bind,source=vendored/chisel,target=/chisel set -eu; \
       { echo "/var/lib/dpkg/status does not list every package of vendored/chisel/packages.tsv" >&2; exit 1; }; \
     rm -rf /rootfs/var/log/dpkg.log /rootfs/var/log/alternatives.log /rootfs/var/log/apt /rootfs/var/cache/ldconfig/aux-cache /rootfs/var/cache/fontconfig
 FROM scratch
-ARG SOURCE_DATE_EPOCH=1796178220
+ARG SOURCE_DATE_EPOCH=1796332987
 COPY --from=rootfs /rootfs/ /
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 ENV PATH=/usr/local/pgsql/bin:$PATH PGDATA=/var/lib/postgresql/data LANG=C.UTF-8 LC_ALL=C.UTF-8
 LABEL org.opencontainers.image.title="PostgreSQL"
-LABEL org.opencontainers.image.version="18.7-CE-ubuntu24.04-r2"
+LABEL org.opencontainers.image.version="18.7-CE-ubuntu24.04-r3"
 LABEL org.opencontainers.image.source="https://github.com/readystack-dev/postgresql"
 LABEL org.opencontainers.image.description="PostgreSQL 18.7 object-relational database server, compiled from source (CE, non-root, offline-rebuildable)"
 LABEL org.opencontainers.image.licenses="PostgreSQL"

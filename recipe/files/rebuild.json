@@ -6,9 +6,9 @@
       "ref": "golang:1.27.3-bookworm@sha256:972b4110ba0f47539a975c31e52c64765e1ff19f2d74469ae4a595c6676e80a5"
     },
     {
-      "digest": "sha256:9a04f13b3f80ef056361e30868593b1cfd2279fe19e4081cb93a90bf56819d6a",
-      "layout": "bases/ubuntu_24.04_9c7f200c07e3.oci",
-      "ref": "ubuntu:24.04@sha256:9c7f200c07e3d4a03e7249d2c16bf66a51120fb876aa2242cf31451412543289"
+      "digest": "sha256:b7521181b30c566b297c6b60a0a59124213353c05552c67c76285ffef2866486",
+      "layout": "bases/ubuntu_24.04_261d8cb462e9.oci",
+      "ref": "ubuntu:24.04@sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2"
     }
   ],
   "engine": {
@@ -21,8 +21,8 @@
     "context": ".",
     "dockerfile": "Dockerfile.offline.pinned",
     "mtime_policy": "clamp",
-    "source_date_epoch": 1796178220,
-    "tree_hash": "sha256:3af93e64fb648fee8ba76a92b977b5ec81d77c227451abd8f61b43f1c9f59df2"
+    "source_date_epoch": 1796332987,
+    "tree_hash": "sha256:2d00770da79ec23196eebc4015a2450d91f234397db4ecd9b735da0706591c7b"
   },
   "probe": {
     "exec": "pg_isready -U postgres -h 127.0.0.1 -p 5432",
@@ -34,8 +34,8 @@
   },
   "schema": "readystack-rebuild-bundle/v0.1",
   "subject": {
-    "config_digest": "sha256:edcb17e223c14c2d76085234ab511299101250a8a1285a1e8f821c89cb732423",
-    "image_manifest_digest": "sha256:48027d8956114ca89c23e47634605a111e99ea2e91a531bcc3fa58047bfc09db",
-    "name": "docker.io/readystack/postgresql:18.7-CE-ubuntu24.04-r2"
+    "config_digest": "sha256:1a1ddd9601561b344f5f9af79943a52e45157f5ada47504fdfb5238d41bc9a34",
+    "image_manifest_digest": "sha256:fe35bac98c873415c6f5d3535adc7c40e7084e4d94db296ed435727e1d1a6c00",
+    "name": "docker.io/readystack/postgresql:18.7-CE-ubuntu24.04-r3"
   }
 }

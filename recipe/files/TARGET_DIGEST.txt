@@ -1,6 +1,6 @@
-image_manifest_digest=sha256:48027d8956114ca89c23e47634605a111e99ea2e91a531bcc3fa58047bfc09db
-config_digest=sha256:edcb17e223c14c2d76085234ab511299101250a8a1285a1e8f821c89cb732423
-tag=readystack/postgresql:18.7-CE-ubuntu24.04-r2
+image_manifest_digest=sha256:fe35bac98c873415c6f5d3535adc7c40e7084e4d94db296ed435727e1d1a6c00
+config_digest=sha256:1a1ddd9601561b344f5f9af79943a52e45157f5ada47504fdfb5238d41bc9a34
+tag=readystack/postgresql:18.7-CE-ubuntu24.04-r3
 probe_port=5432
 probe_path=/
 probe_timeout=180
