@@ -22,7 +22,7 @@
     }
   ],
   "build_method": "source-rebuild-c",
-  "chain_id": 1442,
+  "chain_id": 1464,
   "dep_bumps": [],
   "expected_residuals": [],
   "images": [
@@ -140,9 +140,9 @@
     "install_prefix": "/usr/local/pgsql",
     "ref": "REL_18_7",
     "repo": "https://github.com/postgres/postgres",
-    "source_date_epoch": 1796332987,
+    "source_date_epoch": 1796380450,
     "source_date_epoch_basis": "release-cut",
-    "source_date_epoch_provenance": "the time release 18.7-CE-ubuntu24.04-r3 was cut (2026-12-03T21:23:07Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit f5c41f6681c9, dated 2026-11-09T20:09:29Z (source.commit_epoch)."
+    "source_date_epoch_provenance": "the time release 18.7-CE-ubuntu24.04-r4 was cut (2026-12-04T10:34:10Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit f5c41f6681c9, dated 2026-11-09T20:09:29Z (source.commit_epoch)."
   },
   "version": "18.7"
 }

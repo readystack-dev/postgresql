@@ -6,13 +6,13 @@
 
 # PostgreSQL: ReadyStack build kit
 
-The offline build kit for the Docker image `readystack/postgresql:18.7-CE-ubuntu24.04-r3`. It holds what the image is built from (upstream source, base images, toolchain, pinned dependencies) and the documents, so the image can be rebuilt with no network access (`docker build --network=none`).
+The offline build kit for the Docker image `readystack/postgresql:18.7-CE-ubuntu24.04-r4`. It holds what the image is built from (upstream source, base images, toolchain, pinned dependencies) and the documents, so the image can be rebuilt with no network access (`docker build --network=none`).
 
-- Release: [18.7-CE-ubuntu24.04-r3](https://github.com/readystack-dev/postgresql/releases/tag/18.7-CE-ubuntu24.04-r3)
-- Image: [`docker.io/readystack/postgresql:18.7-CE-ubuntu24.04-r3`](https://hub.docker.com/r/readystack/postgresql/tags), manifest digest `sha256:fe35bac98c873415c6f5d3535adc7c40e7084e4d94db296ed435727e1d1a6c00`
+- Release: [18.7-CE-ubuntu24.04-r4](https://github.com/readystack-dev/postgresql/releases/tag/18.7-CE-ubuntu24.04-r4)
+- Image: [`docker.io/readystack/postgresql:18.7-CE-ubuntu24.04-r4`](https://hub.docker.com/r/readystack/postgresql/tags), manifest digest `sha256:f903a40d372f64b6797e42ea466f2160864c79c412a6c1e040d4d8702294f1b3`
 - Product page: https://readystack.dev/products/postgresql
 - Source and build recipe: https://readystack.dev/products/postgresql/recipe
-- Build trail: https://readystack.dev/products/postgresql/trail/18.7-CE-ubuntu24.04-r3
+- Build trail: https://readystack.dev/products/postgresql/trail/18.7-CE-ubuntu24.04-r4
 - Defects: this repository's Issues (defects recorded from 25 November 2026 on) and https://readystack.dev/defects.html?product=postgresql
 
 ## The image
@@ -45,7 +45,7 @@ PostgreSQL is distributed under its upstream licence (PostgreSQL); the kit conta
 
 ## Download
 
-From the [18.7-CE-ubuntu24.04-r3 release](https://github.com/readystack-dev/postgresql/releases/tag/18.7-CE-ubuntu24.04-r3): `ReadyStack-postgresql-18.7-CE-ubuntu24.04-r3.tar.gz` (637.8 MB), SHA-256 `35084510c1a54e48ba95ab289b1b32f643d6766f5e0255ad3fe2090a32eb5da8`.
+From the [18.7-CE-ubuntu24.04-r4 release](https://github.com/readystack-dev/postgresql/releases/tag/18.7-CE-ubuntu24.04-r4): `ReadyStack-postgresql-18.7-CE-ubuntu24.04-r4.tar.gz` (637.8 MB), SHA-256 `0a43b6340259439285c8a3844945ecf320fcceebe09c9f19c74a68a4cd484736`.
 
 ```sh
 sha256sum --check --ignore-missing SHA256SUMS
@@ -57,18 +57,18 @@ The rebuild statement is signed with the ReadyStack release key. Check the signa
 
 ```sh
 cosign verify-blob --key https://readystack.dev/keys/cosign.pub \
-  --bundle ReadyStack-postgresql-18.7-CE-ubuntu24.04-r3.rebuild.json.sigstore ReadyStack-postgresql-18.7-CE-ubuntu24.04-r3.rebuild.json
+  --bundle ReadyStack-postgresql-18.7-CE-ubuntu24.04-r4.rebuild.json.sigstore ReadyStack-postgresql-18.7-CE-ubuntu24.04-r4.rebuild.json
 ```
 
 Unpack with `-p` so file modes are kept, then follow the kit's own README.md and docs/REBUILD.md:
 
 ```sh
-tar -xpzf ReadyStack-postgresql-18.7-CE-ubuntu24.04-r3.tar.gz
-cd 18.7-CE-ubuntu24.04-r3
+tar -xpzf ReadyStack-postgresql-18.7-CE-ubuntu24.04-r4.tar.gz
+cd 18.7-CE-ubuntu24.04-r4
 less README.md docs/REBUILD.md
 ```
 
-The build trail (`ReadyStack-postgresql-18.7-CE-ubuntu24.04-r3.trail.json`, signed the same way, and its Markdown copy) records how this release was built and checked.
+The build trail (`ReadyStack-postgresql-18.7-CE-ubuntu24.04-r4.trail.json`, signed the same way, and its Markdown copy) records how this release was built and checked.
 
 ## This repository
 
