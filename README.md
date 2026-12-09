@@ -2,15 +2,17 @@
 
 **Stable, Open-source Releases, Automated** · [readystack.dev](https://readystack.dev)
 
-[![Docker Hub](https://img.shields.io/badge/Docker%20Hub-readystack%2Fpostgresql-2496ED?logo=docker&logoColor=white)](https://hub.docker.com/r/readystack/postgresql) [![Docker pulls](https://img.shields.io/docker/pulls/readystack/postgresql)](https://hub.docker.com/r/readystack/postgresql)
+[![Docker Hub](https://img.shields.io/badge/Docker%20Hub-readystack%2Fpostgresql-2496ED?logo=docker&logoColor=white)](https://hub.docker.com/r/readystack/postgresql) [![Docker pulls](https://img.shields.io/docker/pulls/readystack/postgresql)](https://hub.docker.com/r/readystack/postgresql) [![Grade at release](https://img.shields.io/badge/grade%20at%20release-A%20%2894%25%29-2ea44f)](https://readystack.dev/products/postgresql) [![Signed: cosign](https://img.shields.io/badge/signed-cosign-2ea44f)](https://readystack.dev/keys/cosign.pub) ![SBOM: SPDX](https://img.shields.io/badge/SBOM-SPDX-2ea44f) ![Provenance: SLSA v1](https://img.shields.io/badge/provenance-SLSA%20v1-2ea44f) ![Offline rebuild: verified](https://img.shields.io/badge/offline%20rebuild-verified-2ea44f)
 
 # PostgreSQL: ReadyStack build kit
 
 The offline build kit for the Docker image `readystack/postgresql:18.7-CE-ubuntu24.04-r5`. It holds what the image is built from (upstream source, base images, toolchain, pinned dependencies) and the documents, so the image can be rebuilt with no network access (`docker build --network=none`).
 
 - Release: [18.7-CE-ubuntu24.04-r5](https://github.com/readystack-dev/postgresql/releases/tag/18.7-CE-ubuntu24.04-r5)
-- Image: [`docker.io/readystack/postgresql:18.7-CE-ubuntu24.04-r5`](https://hub.docker.com/r/readystack/postgresql/tags), manifest digest `sha256:ffac70df01fe24956f02c9aa9653ad6ddec542aba9361b77dd0b13efc1e85bf7`
+- Image: [`docker.io/readystack/postgresql:18.7-CE-ubuntu24.04-r5`](https://hub.docker.com/r/readystack/postgresql/tags), manifest digest `sha256:4363cbc3b62d171bc897bf8945ac0f37ee3f4c8242bff3187df0f351039a3af2`
 - Product page: https://readystack.dev/products/postgresql
+- Source and build recipe: https://readystack.dev/products/postgresql/recipe
+- Build trail: https://readystack.dev/products/postgresql/trail/18.7-CE-ubuntu24.04-r5
 - Defects: this repository's Issues (defects recorded from 25 November 2026 on) and https://readystack.dev/defects.html?product=postgresql
 
 ## The image
@@ -26,6 +28,18 @@ PostgreSQL is an open-source object-relational database that uses and extends SQ
 A typical use: A team builds a booking application in which double bookings must never happen. PostgreSQL's transactions make each booking all-or-nothing, an exclusion constraint rejects overlapping bookings, and the same database stores flexible JSON details and answers the reporting queries.
 
 From the upstream project's own description: https://www.postgresql.org/about/.
+
+## This release
+
+- Docker Scout policy grade at release: **A** (94%), graded 2026-12-09 with `docker scout policy` (CLI 1.26.0, docker-default configuration).
+  - Docker Scout counts 21 packages with copyleft licences (GPL, LGPL, MPL), all of them operating-system packages (it counts only packages whose licence it can read; the SBOM lists every component).
+- Signed with ReadyStack's release key (fingerprint `04daa92344a52dbc`): https://readystack.dev/keys/cosign.pub.
+- Runs as a non-root user (`postgres`).
+- Attestations on the image: an SPDX SBOM and SLSA provenance v1.
+- Rebuilt from this kit with network egress blocked on 2026-12-09; the rebuilt image digest is the published one.
+- Base: Ubuntu 24.04.
+
+The current grade, measured again every day, is on https://readystack.dev/products/postgresql.
 
 PostgreSQL is distributed under its upstream licence (PostgreSQL); the kit contains upstream's source under that licence, and each vendored component under its own.
 
