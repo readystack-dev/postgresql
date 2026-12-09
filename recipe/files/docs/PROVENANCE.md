@@ -1,4 +1,4 @@
-# Provenance — PostgreSQL (`18.7-CE-ubuntu24.04-r4`)
+# Provenance — PostgreSQL (`18.7-CE-ubuntu24.04-r5`)
 
 Every item below is copied from a record in this archive; the record is named in brackets.
 
@@ -13,24 +13,24 @@ Every item below is copied from a record in this archive; the record is named in
 
 - Method: `source-rebuild-c`; base image `scratch + a chiselled Ubuntu 24.04 runtime (vendored/chisel/slices.txt, packages.tsv)`
 - Compiled with `--network=none` from vendored source, dependencies and base images; BuildKit pinned to `moby/buildkit:v0.31.2` (shipped in `toolchain/`).
-- SOURCE_DATE_EPOCH: `1796380450` [`SOURCE_DATE_EPOCH.txt`]
+- SOURCE_DATE_EPOCH: `1796793859` [`SOURCE_DATE_EPOCH.txt`]
 - Frozen inputs: [`docs/provenance/FREEZE_MANIFEST.json`], build recipe: [`docs/provenance/BUILD_RECIPE.json`].
 
 ## Output
 
-- Published image: `readystack/postgresql:18.7-CE-ubuntu24.04-r4` — index digest `sha256:3cb0da900831376fdcbd13d1de2be66908e8f6d911eee8a7786ec7639ee9c408` [`docs/provenance/LOCKED_DIGEST.txt`]
-- linux/amd64 image digest `sha256:f903a40d372f64b6797e42ea466f2160864c79c412a6c1e040d4d8702294f1b3` — reproduced from this archive before publishing [`docs/provenance/REPRO_VERIFICATION.json`].
+- Published image: `readystack/postgresql:18.7-CE-ubuntu24.04-r5` — index digest `sha256:ffac70df01fe24956f02c9aa9653ad6ddec542aba9361b77dd0b13efc1e85bf7` [`docs/provenance/LOCKED_DIGEST.txt`]
+- linux/amd64 image digest `sha256:4363cbc3b62d171bc897bf8945ac0f37ee3f4c8242bff3187df0f351039a3af2` — reproduced from this archive before publishing [`docs/provenance/REPRO_VERIFICATION.json`].
 
 ## Attestations and signature
 
 - SBOM + SLSA provenance attached to the image: attached: an SPDX SBOM and SLSA v1 provenance [`docs/provenance/SCOUT_VERDICT.json`]
-- cosign signature by the ReadyStack release key: verified before publishing. Check it: `cosign verify --key https://readystack.dev/keys/cosign.pub readystack/postgresql:18.7-CE-ubuntu24.04-r4`
+- cosign signature by the ReadyStack release key: verified before publishing. Check it: `cosign verify --key https://readystack.dev/keys/cosign.pub readystack/postgresql:18.7-CE-ubuntu24.04-r5`
 
 ## Pinned inputs, and why
 
-- 24 pinned inputs, each with where it came from, why this one, how it was checked and when it was decided: `docs/PINS.md` [`docs/provenance/PINS.json`] (upstream source 2, base and build images 3, image digests 2, dependency versions readystack sets 4, pins in the kit's dockerfiles 5, readystack's build engine 6, dependencies upstream chose 2).
+- 26 pinned inputs, each with where it came from, why this one, how it was checked and when it was decided: `docs/PINS.md` [`docs/provenance/PINS.json`] (upstream source 2, base and build images 3, image digests 2, dependency versions readystack sets 6, pins in the kit's dockerfiles 5, readystack's build engine 6, dependencies upstream chose 2).
 
 ## Build trail
 
-- How this release passed through the ReadyStack harness, record by record (every chain, drive, stage, review round, defect and check, each naming the record it is copied from): `ReadyStack-postgresql-18.7-CE-ubuntu24.04-r4.trail.json`, published beside this archive and signed with the release key (`ReadyStack-postgresql-18.7-CE-ubuntu24.04-r4.trail.json.sigstore`), and readable at https://readystack.dev/products/postgresql/trail/18.7-CE-ubuntu24.04-r4.
+- How this release passed through the ReadyStack harness, record by record (every chain, drive, stage, review round, defect and check, each naming the record it is copied from): `ReadyStack-postgresql-18.7-CE-ubuntu24.04-r5.trail.json`, published beside this archive and signed with the release key (`ReadyStack-postgresql-18.7-CE-ubuntu24.04-r5.trail.json.sigstore`), and readable at https://readystack.dev/products/postgresql/trail/18.7-CE-ubuntu24.04-r5.
 
