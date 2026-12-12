@@ -1,7 +1,7 @@
 {
   "schema": "kitforge.build_recipe.v1",
   "slug": "postgresql",
-  "image": "readystack/postgresql:18.7-CE-ubuntu24.04-r5",
+  "image": "readystack/postgresql:18.7-CE-ubuntu24.04-r6",
   "build_method": "source-rebuild-c",
   "source": {
     "repo": "https://github.com/postgres/postgres",
@@ -49,8 +49,8 @@
       "DEB_BUILD_OPTIONS": "nocheck"
     },
     "_note": "GIT-tree build (NOT a release tarball), so bison+flex+perl are MANDATORY (the grammar/scanner + catalog headers are generated, not committed). ./configure IS committed (no autoconf needed). world-bin builds src + config + contrib WITHOUT the documentation (no docbook/xsltproc), install-world-bin installs that same set into --prefix. The default configure keeps rpath pointed at /usr/local/pgsql/lib, so the runtime binaries find their own libpq/libpgport without LD_LIBRARY_PATH \u2014 which is WHY install_prefix must be IDENTICAL in the build and runtime stages (/usr/local/pgsql in both). --with-system-tzdata uses the OS tzdata (kept fresh by the runtime tzdata package) instead of bundling a stale copy. JIT is --without-llvm on purpose (LLVM is the single largest avoidable dependency + CVE surface). No PL languages, NLS, GSSAPI or LDAP (all opt-in, all OFF) to keep the attack surface minimal.",
-    "source_date_epoch": 1796793859,
-    "source_date_epoch_provenance": "the time release 18.7-CE-ubuntu24.04-r5 was cut (2026-12-09T05:24:19Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit f5c41f6681c9, dated 2026-11-09T20:09:29Z (source.commit_epoch).",
+    "source_date_epoch": 1797053108,
+    "source_date_epoch_provenance": "the time release 18.7-CE-ubuntu24.04-r6 was cut (2026-12-12T05:25:08Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit f5c41f6681c9, dated 2026-11-09T20:09:29Z (source.commit_epoch).",
     "commit": "f5c41f6681c910b3f69951bf6fb97c6d74605d25",
     "source_date_epoch_basis": "release-cut",
     "commit_epoch": 1794254969

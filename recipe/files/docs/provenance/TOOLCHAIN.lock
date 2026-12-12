@@ -29,10 +29,25 @@
       "min_version": "2.39-0ubuntu8.13",
       "package": "libc6",
       "reason": "UBUNTU-CVE-2026-136270: libc6 2.39-0ubuntu8.12 -> 2.39-0ubuntu8.13"
+    },
+    {
+      "min_version": "14.2.0-4ubuntu2~24.04.2",
+      "package": "gcc-14-base",
+      "reason": "USN-9787-1: gcc-14-base 14.2.0-4ubuntu2~24.04.1 -> 14.2.0-4ubuntu2~24.04.2"
+    },
+    {
+      "min_version": "14.2.0-4ubuntu2~24.04.2",
+      "package": "libgcc-s1",
+      "reason": "USN-9787-1: libgcc-s1 14.2.0-4ubuntu2~24.04.1 -> 14.2.0-4ubuntu2~24.04.2"
+    },
+    {
+      "min_version": "14.2.0-4ubuntu2~24.04.2",
+      "package": "libstdc++6",
+      "reason": "USN-9787-1: libstdc++6 14.2.0-4ubuntu2~24.04.1 -> 14.2.0-4ubuntu2~24.04.2"
     }
   ],
   "build_method": "source-rebuild-c",
-  "chain_id": 1525,
+  "chain_id": 1595,
   "dep_bumps": [],
   "expected_residuals": [],
   "images": [
@@ -150,9 +165,9 @@
     "install_prefix": "/usr/local/pgsql",
     "ref": "REL_18_7",
     "repo": "https://github.com/postgres/postgres",
-    "source_date_epoch": 1796793859,
+    "source_date_epoch": 1797053108,
     "source_date_epoch_basis": "release-cut",
-    "source_date_epoch_provenance": "the time release 18.7-CE-ubuntu24.04-r5 was cut (2026-12-09T05:24:19Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit f5c41f6681c9, dated 2026-11-09T20:09:29Z (source.commit_epoch)."
+    "source_date_epoch_provenance": "the time release 18.7-CE-ubuntu24.04-r6 was cut (2026-12-12T05:25:08Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit f5c41f6681c9, dated 2026-11-09T20:09:29Z (source.commit_epoch)."
   },
   "version": "18.7"
 }
